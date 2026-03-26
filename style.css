@@ -1,0 +1,211 @@
+:root {
+    --primary-color: #ff8fa3;
+    --primary-hover: #ff748c;
+    --bg-color: #fff0f3;
+    --card-bg: #ffffff;
+    --text-color: #594a4e;
+    --btn-text: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Microsoft JhengHei', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background floating floral shapes */
+body::before {
+    content: "✿";
+    position: fixed;
+    top: 10%;
+    left: 15%;
+    font-size: 2rem;
+    color: #ffb3c1;
+    opacity: 0.5;
+    animation: float 6s ease-in-out infinite;
+    z-index: -1;
+}
+body::after {
+    content: "✿";
+    position: fixed;
+    top: 60%;
+    right: 15%;
+    font-size: 3rem;
+    color: #ffb3c1;
+    opacity: 0.3;
+    animation: float 8s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(15deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Welcome Screen */
+.title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(255, 143, 163, 0.2);
+}
+
+.intro {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+/* Cards for Story & Ending */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 143, 163, 0.15);
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#bg-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.story-text, .ending-desc {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    text-align: left;
+}
+
+.choices-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Ending Screen */
+.ending-title {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.ending-desc {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+button {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 16px 20px;
+    font-size: 1.05rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-family: inherit;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+button:hover {
+    background-color: var(--primary-color);
+    color: var(--btn-text);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 143, 163, 0.3);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: var(--btn-text);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    width: auto;
+    margin-top: 20px;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+    .story-text, .ending-desc {
+        font-size: 1.1rem;
+    }
+    .card {
+        padding: 30px 20px;
+    }
+    button {
+        padding: 14px 15px;
+        font-size: 1rem;
+    }
+}
